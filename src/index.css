@@ -83,11 +83,14 @@ html, body, #root { min-height: 100%; }
 /* Keyboard users: a clear outline on whatever has focus, and a skip link. */
 :focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
 .input:focus-visible { outline-offset: 0; }
+/* Fully hidden until focused. Moving it just above the screen wasn't enough: Safari's
+   bounce when you pull down at the top revealed it. */
 .skip-link {
-  position: fixed; top: 0; left: 8px; z-index: 100; transform: translateY(-120%);
+  position: fixed; top: 0; left: 8px; z-index: 100;
   padding: 8px 14px; border-radius: 0 0 12px 12px; background: #1e1b4b; color: #fff; font-weight: 800;
+  clip-path: inset(50%); opacity: 0; pointer-events: none;
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus { clip-path: none; opacity: 1; pointer-events: auto; }
 #main:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
